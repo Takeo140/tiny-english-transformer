@@ -42,13 +42,20 @@ class TakeoAttention(nn.Module):
         return self.language_head(h) if task == "language" else self.physics_head(h)
 
     @torch.no_grad()
-    def generate(self, prompt, max_new_tokens=100, temperature=0.8):
+    def generate(self, prompt, max_new_tokens=100, temperature=0.8, top_k=40, repetition_penalty=1.35):
         self.eval()
         out = prompt
         for _ in range(max_new_tokens):
             context = out[:, -self.max_len:]
             logits = self(context, task="language")[:, -1, :]
+            if repetition_penalty != 1.0:
+                recent = out[0, -64:]
+                counts = torch.bincount(recent, minlength=logits.size(-1)).float()
+                logits = logits - (repetition_penalty - 1.0) * counts.unsqueeze(0)
             logits = logits / max(temperature, 1e-5)
+            if top_k:
+                kth = torch.topk(logits, min(top_k, logits.size(-1))).values[:, -1:]
+                logits = logits.masked_fill(logits < kth, float("-inf"))
             probs = torch.softmax(logits, dim=-1)
             nxt = torch.multinomial(probs, num_samples=1)
             out = torch.cat([out, nxt], dim=1)

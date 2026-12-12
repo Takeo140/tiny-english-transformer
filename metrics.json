@@ -1,0 +1,7 @@
+{
+  "task": "language",
+  "parameters": 682581,
+  "vocab_size": 81,
+  "valid_loss": 1.4110274016857147,
+  "fine_tune_steps": 3000
+}

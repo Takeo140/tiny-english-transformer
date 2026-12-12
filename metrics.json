@@ -2,6 +2,6 @@
   "task": "language",
   "parameters": 682581,
   "vocab_size": 81,
-  "valid_loss": 1.4110274016857147,
-  "fine_tune_steps": 3000
+  "valid_loss": 1.3159296631813049,
+  "fine_tune_steps": 6000
 }

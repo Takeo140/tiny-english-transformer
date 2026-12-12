@@ -12,7 +12,7 @@ for language from the joint TAKEO-ATTN checkpoint.
 - Vocabulary: 81 characters
 - Training data: 2,670,557 characters (original English show scripts plus
   five public-domain Project Gutenberg works)
-- Validation loss: 1.411
+- Validation loss: 1.316
 
 ## Run
 

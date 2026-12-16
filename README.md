@@ -36,3 +36,10 @@ It is a seed for customization and education, not a general-purpose assistant.
 ## License
 
 Apache License 2.0. See `LICENSE`.
+
+`quantum_generative.py` is the generative-only version of the
+discrete quantum form: character generation with the same circuit
+(next-character accuracy 0.336). Weights:
+`quantum_generative_weights.npz`; metrics and sample:
+`quantum_generative_metrics.json`. Circuit code:
+`quantum_discrete.py`, `quantum_efficient.py`.

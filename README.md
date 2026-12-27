@@ -138,3 +138,8 @@ by `tests/test_quantum_device.py` (GPU case skipped without CUDA).
 
 Estimated GPU memory for inference: about 0.4–0.9 GiB total
 (weights under 1 MiB; CUDA context dominates).
+
+## Proof
+Machine-checked invariants of the arithmetic core are in [proof/](proof/README.md). Learning and accuracy are measured, not proved.
+
+
